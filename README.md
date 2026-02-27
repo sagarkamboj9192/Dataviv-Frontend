@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Blog App
 
-## Getting Started
+A simple **full-stack-feeling** blog application built with modern frontend technologies.  
+No backend → all data is stored persistently in **localStorage**.
 
-First, run the development server:
+![Blog App Preview]  - Live deployment Link
+https://blog-app-kappa-liart.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Create, read, update, and delete blog posts  
+- Rich form with validation (title, content, category, tags, cover image, status)  
+- Blog listing with cards  
+- Single blog detail view  
+- Toast notifications for success/error feedback  
+- Persists all data in **localStorage** (survives page refresh & browser restart)  
+- Responsive design with **Tailwind CSS**  
+- Type-safe with **TypeScript**  
+- Clean linting rules via **ESLint**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Technology       | Purpose                              | Notes                                 |
+|------------------|--------------------------------------|---------------------------------------|
+| **Next.js**      | React framework                      | Using **Pages Router** (not App Router) |
+| **TypeScript**   | Type safety                          | Full project is typed                 |
+| **Redux Toolkit**| State management                     | + `redux-persist` for localStorage    |
+| **Tailwind CSS** | Styling                              | Utility-first, highly customizable    |
+| **ESLint**       | Code quality & consistency           | With TypeScript + React rules         |
+| **react-hot-toast** | Beautiful toast notifications     | Simple & non-blocking                 |
 
-## Learn More
+### Why **Pages Router** instead of App Router?
 
-To learn more about Next.js, take a look at the following resources:
+- Project is intentionally small and straightforward  
+- Wanted classic **SSR** behavior out of the box  
+- No dynamic data / API calls → no need for `getServerSideProps` or `generateStaticParams`  
+- Simpler mental model and file-based routing for beginners/maintainers
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Why **no backend**?
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All data is fake / demo data stored in **localStorage** via `redux-persist`.  
+Perfect for a personal project, portfolio piece, or learning Redux + persistence.
 
-## Deploy on Vercel
+## 📂 Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+my-blog-app/
+├── src/
+│   ├── components/              # Reusable UI pieces
+│   │   ├── BlogCard.tsx
+│   │   ├── FormInput.tsx
+│   │   ├── FormSelect.tsx
+│   │   ├── FormMultiSelect.tsx  # chip-style tag input
+│   │   ├── FormFileInput.tsx    # image preview
+│   │   ├── FormRadio.tsx
+│   │   ├── ConfirmationDialog.tsx
+│   │   └── ToastContainer.tsx
+│   ├── controllers/             # Business logic & redux thunks
+│   │   ├── blogController.ts
+│   │   └── toastHandler.ts
+│   ├── models/                  # Types & redux slices
+│   │   ├── blogModel.ts         # Blog interface & types
+│   │   └── blogSlice.ts
+│   ├── pages/                   # Next.js pages (Pages Router)
+│   │   ├── index.tsx            # Blog list (home)
+│   │   ├── create.tsx           # Create new blog
+│   │   └── blog/
+│   │       └── [id].tsx         # Single blog view
+│   ├── store/                   # Redux setup
+│   │   └── index.ts
+│   └── styles/
+│       └── globals.css          # Tailwind + custom styles
+├── tailwind.config.js
+├── next.config.js
+├── tsconfig.json
+├── package.json
+└── README.md
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- npm (comes with Node.js) — or yarn / pnpm if you prefer
+
+### Step-by-step setup
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/your-username/my-blog-app.git
+   cd my-blog-app
+
+2. **Install the dependencies**
+    npm install
+
+3. **Run the Server**
+    npm run dev
