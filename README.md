@@ -87,7 +87,7 @@ my-blog-app/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/your-username/my-blog-app.git
+   git clone https://github.com/sagarkamboj9192/Dataviv-Frontend.git
    cd my-blog-app
 
 2. **Install the dependencies**
