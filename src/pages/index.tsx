@@ -19,10 +19,6 @@ const HomePage: React.FC = () => {
             You have <span className="font-medium text-indigo-600 dark:text-indigo-400">{blogs.length}</span> blog posts
           </p>
         </div>
-
-        <div className="bg-white dark:bg-red-900 p-8 text-3xl">
-          If you see RED background in dark mode → Tailwind dark: works
-        </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
